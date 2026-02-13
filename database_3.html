@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Kelompok 6</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #ffffff;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --shadow: rgba(0, 123, 255, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #0056b3;
+            --secondary-color: #1a1a1a;
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --shadow: rgba(0, 86, 179, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            cursor: none; /* Hide default cursor */
+        }
+
+        .dragon {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out; /* Smooth movement */
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--secondary-color);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        #dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://smanmt.sch.id/wp-content/uploads/2023/05/Web-Benner0-1100x525.jpg');            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff; /* Ubah warna teks jika perlu untuk kontras */
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .task-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .task-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .memory-card {
+            background-color: var(--secondary-color);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close {
+            color: var(--text-color);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px var(--shadow);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Add mobile menu toggle if needed */
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+     }
+     </style>
+    </head>
+    <body>
+    <img src="https://smanmt.sch.id/wp-content/uploads/2023/05/LOGO-SMANMT-278x300.png" alt="Dragon" class="dragon"> <!-- Gambar naga yang mengikuti mouse -->
+
+    <header>
+        <nav>
+            <div class="logo">Portfolio Kelompok 6</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#task">Task</a></li>
+                <li><a href="#memory">Memory</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Portfolio Kelompok 6</h1>
+            <p>ada banyak fitur-fitur menarik </p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About we</h2>
+        <div class="about-content">
+            <img src="c:\Users\maula\Downloads\WhatsApp Image 2026-02-13 at 13.09.00.jpeg" alt="Profile Picture" class="profile-img"> <!-- Ganti 'profile.jpg' dengan path foto Anda -->
+            <p>Halo semuanya ini adalah portofolio kami kelompok 6.</p>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Project 1</h3>
+                <p>web pertama untuk tampilan menu menuju web utama</p>
+            </div>
+            <div class="project-card">
+                <h3>Project 2</h3>
+                <p>web utama berisi berbagai materi</p>
+            </div>
+            <div class="project-card">
+                <h3>Project 3</h3>
+                <p>none</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="task" class="section">
+        <h2>My Tasks</h2>
+        <div class="task-grid">
+            <img src="c:\Users\maula\Downloads\download.jpg" alt="Task 1" class="task-photo" data-story="Website adalah kumpulan halaman web yang saling terhubung, memiliki satu domain, dan dapat diakses publik melalui internet menggunakan browser. Berisi konten seperti teks, gambar, dan video, website berfungsi sebagai media informasi, komunikasi, bisnis (e-commerce), dan branding. Umumnya terdiri dari komponen hosting (server) dan domain. ">
+            <img src="c:\Users\maula\Downloads\download.png" alt="Task 2" class="task-photo" data-story="HTML (HyperText Markup Language) adalah bahasa markah standar untuk menstrukturkan dan merancang halaman web, bukan bahasa pemrograman, yang menggunakan tag (<tag>) untuk mengatur konten seperti teks, gambar, dan link. Sebagai kerangka dasar web yang dikembangkan oleh W3C, HTML saat ini menggunakan standar HTML5 yang mendukung multimedia modern. ">
+            <img src="c:\Users\maula\Downloads\download (1).jpg" alt="Task 3" class="task-photo" data-story="Cascading Style Sheets (CSS) adalah bahasa style sheet yang digunakan untuk mengatur tampilan, tata letak, warna, dan font dokumen yang ditulis dalam HTML atau XML, menjadikannya responsif dan menarik. CSS memisahkan konten dari visualisasi, mempercepat pemuatan halaman, dan bekerja melalui sistem selector dan properti. ">
+            <img src="c:\Users\maula\Downloads\download (2).jpg" alt="Task 4" class="task-photo" data-story="JavaScript adalah bahasa pemrograman tingkat tinggi, dinamis, dan berbasis objek yang digunakan untuk membuat halaman web interaktif dan dinamis, menjadi pilar utama pengembangan web bersama HTML dan CSS. Awalnya dirancang untuk sisi klien (browser), kini JavaScript dapat digunakan di sisi server melalui Node.js, aplikasi mobile, dan desktop. ">
+        </div>
+    </section>
+
+    <section id="memory" class="section">
+        <h2>My Memories</h2>
+        <div class="memory-grid">
+            <div class="memory-card">
+                <img src="c:\Users\maula\Downloads\WhatsApp Image 2026-02-13 at 13.09.00.jpeg" alt="Memory 1"> <!-- Ganti dengan path gambar Anda -->
+                <h3>Memory 1</h3>
+                <p>"Kesuksesan adalah hasil dari kerja keras dan ketekunan".</p>
+            </div>
+            <div class="memory-card">
+                <img src="c:\Users\maula\Downloads\5f0b0a56-8687-4611-9168-f30709677530.jpg" alt="Memory 2"> <!-- Ganti dengan path gambar Anda -->
+                <h3>Memory 2</h3>
+                <p>"Jangan biarkan masa lalu menahan langkahmu, fokuslah pada hari ini dan esok".</p>
+            </div>
+            <div class="memory-card">
+                <img src="c:\Users\maula\Downloads\8f01e7e0-8fe1-452b-94b9-9c98e728351a.jpg" alt="Memory 3"> <!-- Ganti dengan path gambar Anda -->
+                <h3>Memory 3</h3>
+                <p>"Jika lelah, istirahatlah, tapi jangan berhenti".</p>
+            </div>
+            <div class="memory-card">
+                <img src="c:\Users\maula\Downloads\62ec6551-1e16-461e-8bdc-09a04c56c1bf.jpg" alt="Memory 4"> <!-- Ganti dengan path gambar Anda -->
+                <h3>Memory 4</h3>
+                <p>"Jembatan terbaik antara keputusasaan dan harapan adalah tidur malam yang nyenyak."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message"></textarea>
+            <button type="submit" class="btn">Send</button>
+        </form>
+    </section>
+
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="storyText"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 My Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        toggleButton.addEventListener('click', () => {
+            body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+            toggleButton.textContent = body.dataset.theme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Modal for task stories
+        const modal = document.getElementById('storyModal');
+        const storyText = document.getElementById('storyText');
+        const closeBtn = document.querySelector('.close');
+
+        document.querySelectorAll('.task-photo').forEach(photo => {
+            photo.addEventListener('click', () => {
+                storyText.textContent = photo.getAttribute('data-story');
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Dragon follows mouse
+        const dragon = document.querySelector('.dragon');
+        document.addEventListener('mousemove', (e) => {
+            dragon.style.left = `${e.clientX - 25}px`; // Center the dragon on mouse (half width)
+            dragon.style.top = `${e.clientY - 25}px`;  // Center the dragon on mouse (half height)
+        });
+    </script>
+    </body>
+</html>
